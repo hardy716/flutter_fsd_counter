@@ -1,13 +1,31 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../entities/counter/index.dart';
-import '../../pages/home/index.dart';
 import '../../pages/counter/index.dart';
+import '../../pages/home/index.dart';
 
-final appRouterProvider = Provider<GoRouter>((ref) {
+part 'app_router.g.dart';
+
+@riverpod
+GoRouter appRouter(Ref ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(counterStatusProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
   return GoRouter(
     initialLocation: '/',
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final status = ref.read(counterStatusProvider);
+      final started = status is CounterStarted;
+      final goingCounter = state.matchedLocation == '/counter';
+
+      if (!started && goingCounter) return '/';
+      if (started && !goingCounter) return '/counter';
+      return null;
+    },
     routes: [
       GoRoute(
         path: '/',
@@ -19,35 +37,4 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
-});
-
-final routerControllerProvider = Provider<RouterController>((ref) {
-  final router = ref.watch(appRouterProvider);
-  return RouterController(ref, router);
-});
-
-class RouterController {
-  final Ref _ref;
-  final GoRouter _router;
-
-  RouterController(this._ref, this._router) {
-    _ref.listen(counterStatusProvider, (previous, next) {
-      if (previous != next) {
-        _handleStatusChange(next);
-      }
-    });
-  }
-
-  void _handleStatusChange(CounterStatus status) {
-    final targetRoute = status.when(
-      stopped: () => '/',
-      starting: () => '/',
-      started: () => '/counter',
-      error: (_) => '/',
-    );
-
-    if (_router.routerDelegate.currentConfiguration.uri.path != targetRoute) {
-      _router.go(targetRoute);
-    }
-  }
 }

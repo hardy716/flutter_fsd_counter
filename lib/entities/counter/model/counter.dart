@@ -21,7 +21,7 @@ extension CounterX on Counter {
   bool get isZero => value == 0;
 
   String get displayText {
-    if (isZero) return 'Start!';
+    if (isZero) return 'Zero';
     if (isPositive) return 'Positive! 😊';
     return 'Negative 🤔';
   }

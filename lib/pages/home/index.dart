@@ -1,5 +1,5 @@
-// lib
-export 'lib/home_page_helpers.dart';
+// helpers
+export 'helpers/home_page_helpers.dart';
 
 // ui
 export 'ui/home_page.dart';

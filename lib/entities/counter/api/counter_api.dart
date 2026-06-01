@@ -1,67 +1,56 @@
 import 'package:dio/dio.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../shared/index.dart';
 import '../model/counter.dart';
 
-final counterApiProvider = Provider<CounterApi>((ref) {
+part 'counter_api.g.dart';
+
+@Riverpod(keepAlive: true)
+CounterApi counterApi(Ref ref) {
   final dio = ref.watch(dioProvider);
   return CounterApi(dio);
-});
+}
 
 class CounterApi {
+  // ignore: unused_field
   final Dio _dio;
+
+  // Mock-only persisted state. Real implementation would rely on backend.
+  int _value = 0;
 
   CounterApi(this._dio);
 
   Future<Counter> getCounter() async {
-    await Future.delayed(const Duration(milliseconds: 500)); // network delay simulation
-
-    try {
-      return Counter(
-        value: 0,
-        lastAction: 'initialized',
-        lastUpdated: DateTime.now(),
-      );
-    } catch (e) {
-      throw Exception('Could not get display data: $e');
-    }
+    await Future.delayed(const Duration(milliseconds: 500));
+    return Counter(
+      value: _value,
+      lastAction: 'initialized',
+      lastUpdated: DateTime.now(),
+    );
   }
 
   Future<Counter> updateCounter(String action) async {
     await Future.delayed(const Duration(milliseconds: 300));
 
-    try {
-      // In practice, API calls:
-      // final response = await _dio.post('/display', data: {'action': action});
+    // In practice:
+    // final response = await _dio.post('/counter', data: {'action': action});
 
-      // simulation logic
-      final currentTime = DateTime.now();
-
-      switch (action) {
-        case 'increment':
-          return Counter(
-            value: 1,
-            lastAction: 'increment',
-            lastUpdated: currentTime,
-          );
-        case 'decrement':
-          return Counter(
-            value: -1,
-            lastAction: 'decrement',
-            lastUpdated: currentTime,
-          );
-        case 'reset':
-          return Counter(
-            value: 0,
-            lastAction: 'reset',
-            lastUpdated: currentTime,
-          );
-        default:
-          throw Exception('Unsupported Action: $action');
-      }
-    } catch (e) {
-      throw Exception('Counter update failed: $e');
+    switch (action) {
+      case 'increment':
+        _value++;
+      case 'decrement':
+        _value--;
+      case 'reset':
+        _value = 0;
+      default:
+        throw Exception('Unsupported action: $action');
     }
+
+    return Counter(
+      value: _value,
+      lastAction: action,
+      lastUpdated: DateTime.now(),
+    );
   }
 }

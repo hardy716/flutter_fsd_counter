@@ -19,8 +19,6 @@ class CounterApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
 
-    ref.watch(routerControllerProvider);
-
     return MaterialApp.router(
       title: 'FSD Counter App',
       theme: AppTheme.light,
