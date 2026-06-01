@@ -87,10 +87,7 @@ case CounterInitial():
 return initial(_that);case CounterLoading():
 return loading(_that);case CounterLoaded():
 return loaded(_that);case CounterError():
-return error(_that);case _:
-  throw StateError('Unexpected subclass');
-
-}
+return error(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -158,10 +155,7 @@ case CounterInitial():
 return initial();case CounterLoading():
 return loading();case CounterLoaded():
 return loaded(_that.counter);case CounterError():
-return error(_that.message);case _:
-  throw StateError('Unexpected subclass');
-
-}
+return error(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///

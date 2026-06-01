@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import '../model/app_bar_config.dart';
-import '../lib/app_bar_helpers.dart';
 
-class ConfigurableAppBar extends StatelessWidget implements PreferredSizeWidget {
+import '../helpers/app_bar_helpers.dart';
+import '../model/app_bar_config.dart';
+
+class ConfigurableAppBar extends StatelessWidget
+    implements PreferredSizeWidget {
   final AppBarConfig config;
   final VoidCallback? onLeadingPressed;
   final String? backRoute;

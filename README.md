@@ -1,268 +1,194 @@
 # 🚀 Flutter FSD Counter
 
-A Flutter counter application built with Feature-Sliced Design architecture. This example project demonstrates modern Flutter development patterns with Riverpod state management.
+A Flutter counter application built with Feature-Sliced Design and Riverpod 3. Demonstrates a strict FSD layering where **slices are domain-oriented**, **entities own the model + read side**, and **features own mutations (CUD)**.
 
 ## 📋 Project Overview
 
-Flutter FSD Counter is a demo application that applies Feature-Sliced Design (FSD) architecture principles to the Flutter environment. It provides a scalable and maintainable codebase through hierarchical structure and feature-centric modularization.
+Flutter FSD Counter is a demo that applies Feature-Sliced Design (FSD) principles to a small Flutter app. It is intentionally minimal in domain (a single `counter` entity) so the focus stays on layer boundaries, generator-driven Riverpod, and redirect-based routing.
 
 ## ✨ Key Features
 
-- 🎯 **FSD Architecture**: Organized code with systematic 6-layer structure
-- 🔥 **Riverpod State Management**: Modern and safe state management pattern
-- 💡 **Automatic Navigation**: Smart routing based on counter state
-- 🛡️ **Type Safety**: Immutable models and pattern matching with Freezed
-- 📱 **Material Design 3**: Latest design system implementation
-- 🧪 **Code Generation**: Automated code generation with build_runner
+- 🎯 **FSD Architecture** with explicit slice/segment naming
+- 🔥 **Riverpod 3 + riverpod_generator** — `@riverpod` everywhere, zero hand-written providers
+- 🛣️ **GoRouter `redirect` + `refreshListenable`** — deep-link-safe status-driven navigation
+- 🛡️ **Freezed 3 sealed unions** — `switch` pattern matching for state
+- 📱 **Material 3** light / dark themes
+- 🧪 **build_runner** code generation (Freezed, JSON, Riverpod)
 
 ## 🛠️ Tech Stack
 
-### 📦 Frontend
-- **Flutter SDK**: `>=3.5.0 <4.0.0`
-- **Dart**: Modern object-oriented language
-- **Material Design 3**: Google's latest design system
+### Environment
+- **Flutter**: 3.41.x stable
+- **Dart**: 3.11.x (SDK constraint `^3.8.1`)
 
-### 🔧 Core Libraries
-- **riverpod**: - State management
-- **flutter_riverpod**: - Riverpod integration for Flutter
-- **go_router**: - Declarative routing
-- **freezed**: - Immutable class generation
-- **json_annotation**: - JSON serialization
+### Core Libraries
+- `flutter_riverpod: ^3.2.1`
+- `riverpod_annotation: ^4.0.2`
+- `go_router: ^17.2.3`
+- `dio: ^5.9.2`
+- `freezed_annotation: ^3.1.0`
+- `json_annotation: ^4.9.0`
 
-### ⚙️ DevOps & Tools
-- **build_runner**: - Code generation tool
-- **freezed_annotation**: - Freezed annotations
-- **json_serializable**: - JSON serialization generation
-- **flutter_lints**: - Code quality tools
+### Dev / Tooling
+- `build_runner: ^2.5.4`
+- `freezed: ^3.2.5`
+- `json_serializable: ^6.10.0`
+- `riverpod_generator: ^4.0.3`
+- `flutter_lints: ^5.0.0`
 
 ## 🏗️ Project Structure
 
 ```
 lib/
-├── app/                    # App layer - Global configuration
-│   ├── router/            # GoRouter navigation setup
-│   └── theme/             # Material Design theme
-├── entities/              # Entities layer - Business models
-│   └── counter/           # Counter entity
-│       ├── api/           # API interfaces
-│       ├── model/         # Freezed models
-│       └── providers/     # State providers
-├── features/              # Features layer - Business features
-│   ├── increment/         # Increment feature
-│   ├── decrement/         # Decrement feature
-│   ├── reset/             # Reset feature
-│   ├── display/           # Display feature
-│   ├── start/             # Start feature
-│   └── stop/              # Stop feature
-├── pages/                 # Pages layer - Route pages
-│   ├── home/              # Home page
-│   └── counter/           # Counter page
-├── widgets/               # Widgets layer - Reusable UI
-│   ├── controller/        # Composite controllers
-│   └── app_bars/          # App bar components
-└── shared/                # Shared layer - Common resources
-    ├── providers/         # Global providers
-    └── ui/                # Common UI components
+├── app/                         # Global configuration
+│   ├── router/                  # GoRouter (redirect + refreshListenable)
+│   └── theme/                   # Material 3 theme
+├── entities/                    # Business model + read
+│   └── counter/
+│       ├── api/                 # CounterApi (mock-persisted state)
+│       ├── model/               # Freezed types (model only — no providers)
+│       ├── state/               # @riverpod Notifiers (read + state setters)
+│       └── ui/                  # CounterDisplay (read-only widget)
+├── features/                    # Mutations (CUD) per slice
+│   ├── counter-actions/         # increment / decrement / reset
+│   │   ├── model/               # CounterActionsNotifier
+│   │   └── ui/                  # buttons
+│   └── counter-session/         # start / stop
+│       ├── model/               # CounterSessionNotifier
+│       └── ui/                  # StartButton
+├── pages/                       # Route-level composition
+│   ├── home/{ui,helpers,index.dart}
+│   └── counter/{ui,helpers,index.dart}
+├── widgets/                     # Cross-feature reusable UI
+│   └── app_bars/                # ConfigurableAppBar
+└── shared/                      # Cross-cutting utilities
+    ├── providers/               # dioProvider
+    └── ui/                      # AppButton, LoadingView
 ```
 
 ## 🚀 Getting Started
 
-### 📋 Prerequisites
+### Prerequisites
 
-- **Flutter SDK**: 3.5.0 or higher
-- **Dart SDK**: 3.5.0 or higher
-- **IDE**: VS Code or Android Studio recommended
+- **Flutter**: 3.41.0 or higher
+- **Dart**: 3.11.0 or higher
+- VS Code or Android Studio recommended
 
-### 📦 Installation
+### Installation
 
 ```bash
-# Clone the repository
 git clone <repository-url>
 cd flutter_fsd_counter
 
-# Install dependencies
 flutter pub get
-
-# Generate code (Freezed models)
-flutter packages pub run build_runner build --delete-conflicting-outputs
+dart run build_runner build --delete-conflicting-outputs
 ```
 
-### 🔧 Environment Setup
-
-Check Flutter installation status:
-```bash
-flutter doctor
-```
-
-Check available devices:
-```bash
-flutter devices
-```
-
-### ▶️ Running the App
+### Run
 
 ```bash
-# Run in development mode
-flutter run
-
-# Run in release mode
-flutter run --release
-
-# Run web version
-flutter run -d web
-
-# Run on specific device
-flutter run -d <device-id>
+flutter run                 # debug
+flutter run --release       # release
+flutter run -d chrome       # web
 ```
 
 ## 📱 Usage
 
-### 🏠 Home Screen
-- The home screen is displayed when the app starts
-- Press the "Start Counter" button to navigate to the counter screen
+### Home Screen
+- Start screen shown when the app launches.
+- Tap **Start Counter** to navigate to the counter screen (routed automatically by `CounterStatus`).
 
-### 🔢 Counter Screen
-- **+** button: Increment counter value
-- **-** button: Decrement counter value  
-- **Reset** button: Reset counter to 0
-- **Stop** button: Return to home screen
+### Counter Screen
+- **+** Increment
+- **−** Decrement
+- **Reset** (with confirmation dialog)
+- **AppBar leading (←)** Stop session → returns to home
 
-### 🔄 State-Based Navigation
-Screens automatically transition based on counter state (`CounterStatus`):
-- `stopped`: Displays home screen
-- `running`: Displays counter screen
+### State-Based Navigation
+Navigation is driven by `CounterStatus` via GoRouter's `redirect`:
+- `stopped` / `starting` / `error` → `/`
+- `started` → `/counter`
+
+Direct URL access (e.g. typing `/counter` in the web build while stopped) is automatically redirected back to `/`.
 
 ## 🏛️ FSD Architecture Guide
 
 ### Layer Responsibilities
 
-1. **App**: Global configuration (router, theme)
-2. **Entities**: Business entities and APIs
-3. **Features**: Independent business features
-4. **Pages**: Route-level page composition
-5. **Widgets**: Reusable UI components
-6. **Shared**: Common utilities and resources
+| Layer | Owns | Talks to |
+|---|---|---|
+| **app** | Router, theme, root app | entities (for status), pages |
+| **entities** | Domain model, API, **read-side** Notifier, read-only UI | shared |
+| **features** | **Mutations** (CUD), feature UI, calls into entity setters | entities, shared |
+| **widgets** | Cross-feature reusable UI | shared |
+| **pages** | Route composition of features/entities/widgets | features, entities, widgets |
+| **shared** | Pure utilities, design system, infra providers | — |
+
+### Slice Rules
+- **Slice = business domain.** Here the domain is `counter`. Both feature slices (`counter-actions`, `counter-session`) belong to that domain but represent distinct user intents.
+- **Naming inside features:** `kebab-case-of-intent` (e.g. `counter-actions`, `counter-session`) — not single-verb folders (`increment/`, `decrement/`, …).
 
 ### Dependency Rules
-- Upper layers depend only on lower layers
-- No direct dependencies between features (via Entities/Shared)
-- Clean interfaces through `index.dart` files
+- Upper layers depend only on lower ones (`pages → features → entities → shared`).
+- No feature ↔ feature imports. Cross-feature integration happens at `pages/`.
+- Each slice/segment exposes an `index.dart` barrel.
 
 ## 🧪 Testing
 
 ```bash
-# Run all tests
 flutter test
-
-# Run specific test file
-flutter test test/widget_test.dart
-
-# Run tests with coverage
 flutter test --coverage
 ```
 
 ## 🔧 Development Tools
 
-### Code Generation
 ```bash
-# One-time build
-flutter packages pub run build_runner build
-
-# Watch mode for file changes
-flutter packages pub run build_runner watch
-
-# Build with conflict resolution
-flutter packages pub run build_runner build --delete-conflicting-outputs
-```
-
-### Code Analysis
-```bash
-# Run static analysis
+dart run build_runner build --delete-conflicting-outputs   # one-shot
+dart run build_runner watch --delete-conflicting-outputs   # watch
 flutter analyze
-
-# Check dependency tree
-flutter pub deps
-
-# Update dependencies
-flutter pub upgrade
+flutter pub outdated
 ```
 
-### Build
+## 📦 Build
+
 ```bash
-# Build Android APK
-flutter build apk
-
-# Build iOS app (macOS only)
-flutter build ios
-
-# Build web app
-flutter build web
-```
-
-## 🚀 Deployment
-
-### Android
-```bash
-# Build APK
 flutter build apk --release
-
-# Build App Bundle (recommended)
 flutter build appbundle --release
-```
-
-### iOS
-```bash
-# Build iOS app
 flutter build ios --release
-```
-
-### Web
-```bash
-# Build web app
 flutter build web --release
 ```
 
 ## 🤝 Contributing
 
-1. 🍴 Fork the Project
-2. 🌟 Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. 💾 Commit your Changes (`git commit -m 'feat: Add some AmazingFeature'`)
-4. 📤 Push to the Branch (`git push origin feature/AmazingFeature`)
-5. 🔍 Open a Pull Request
+1. Fork
+2. `git checkout -b feature/AmazingFeature`
+3. `git commit -m 'feat: …'`
+4. `git push origin feature/AmazingFeature`
+5. Open a PR
 
 ### Coding Conventions
-- Follow FSD architecture principles
-- Use Riverpod state management patterns
-- Utilize Freezed models
-- Define interfaces through `index.dart` files
-- Adhere to Flutter lints rules
+- Respect FSD layering and slice = domain.
+- Use `@riverpod` generators; never write `Provider`/`StateProvider` by hand.
+- Notifiers must not take `WidgetRef` as a parameter.
+- Use Freezed sealed unions with `switch` pattern matching for state.
+- Expose slice externals through `index.dart`.
 
 ## 📜 License
 
-This project is distributed under the MIT License.
+MIT.
 
 ## 👥 Author
 
-Hardy - Flutter Developer
-
-## 🙏 Acknowledgments
-
-- **Feature-Sliced Design** community for architecture guidelines
-- **Riverpod** team for excellent state management solution
-- **Flutter** team for continuous framework improvements
-
-## 📞 Contact
-
-For questions or suggestions about the project, please create an issue.
+Hardy — Flutter Developer
 
 ## 🔗 Useful Links
 
-- [Feature-Sliced Design Official Documentation](https://feature-sliced.design/)
-- [Riverpod Official Documentation](https://riverpod.dev/)
-- [Flutter Official Documentation](https://flutter.dev/docs)
-- [Freezed Package](https://pub.dev/packages/freezed)
-- [GoRouter Package](https://pub.dev/packages/go_router)
+- [Feature-Sliced Design](https://feature-sliced.design/)
+- [Riverpod](https://riverpod.dev/)
+- [Flutter](https://flutter.dev/docs)
+- [Freezed](https://pub.dev/packages/freezed)
+- [GoRouter](https://pub.dev/packages/go_router)
 
 ---
 
-⭐ **If you find this project useful, please give it a star!** ⭐
+⭐ If you find this project useful, please give it a star! ⭐

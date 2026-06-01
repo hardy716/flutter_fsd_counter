@@ -1,5 +1,5 @@
-// lib
-export 'lib/app_bar_helpers.dart';
+// helpers
+export 'helpers/app_bar_helpers.dart';
 
 // model
 export 'model/app_bar_action.dart';

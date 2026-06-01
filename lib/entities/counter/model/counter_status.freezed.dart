@@ -55,13 +55,13 @@ extension CounterStatusPatterns on CounterStatus {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Inactive value)?  stopped,TResult Function( _Starting value)?  starting,TResult Function( _Active value)?  started,TResult Function( _Error value)?  error,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( CounterStopped value)?  stopped,TResult Function( CounterStarting value)?  starting,TResult Function( CounterStarted value)?  started,TResult Function( CounterStatusError value)?  error,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _Inactive() when stopped != null:
-return stopped(_that);case _Starting() when starting != null:
-return starting(_that);case _Active() when started != null:
-return started(_that);case _Error() when error != null:
+case CounterStopped() when stopped != null:
+return stopped(_that);case CounterStarting() when starting != null:
+return starting(_that);case CounterStarted() when started != null:
+return started(_that);case CounterStatusError() when error != null:
 return error(_that);case _:
   return orElse();
 
@@ -80,17 +80,14 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Inactive value)  stopped,required TResult Function( _Starting value)  starting,required TResult Function( _Active value)  started,required TResult Function( _Error value)  error,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( CounterStopped value)  stopped,required TResult Function( CounterStarting value)  starting,required TResult Function( CounterStarted value)  started,required TResult Function( CounterStatusError value)  error,}){
 final _that = this;
 switch (_that) {
-case _Inactive():
-return stopped(_that);case _Starting():
-return starting(_that);case _Active():
-return started(_that);case _Error():
-return error(_that);case _:
-  throw StateError('Unexpected subclass');
-
-}
+case CounterStopped():
+return stopped(_that);case CounterStarting():
+return starting(_that);case CounterStarted():
+return started(_that);case CounterStatusError():
+return error(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -104,13 +101,13 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Inactive value)?  stopped,TResult? Function( _Starting value)?  starting,TResult? Function( _Active value)?  started,TResult? Function( _Error value)?  error,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( CounterStopped value)?  stopped,TResult? Function( CounterStarting value)?  starting,TResult? Function( CounterStarted value)?  started,TResult? Function( CounterStatusError value)?  error,}){
 final _that = this;
 switch (_that) {
-case _Inactive() when stopped != null:
-return stopped(_that);case _Starting() when starting != null:
-return starting(_that);case _Active() when started != null:
-return started(_that);case _Error() when error != null:
+case CounterStopped() when stopped != null:
+return stopped(_that);case CounterStarting() when starting != null:
+return starting(_that);case CounterStarted() when started != null:
+return started(_that);case CounterStatusError() when error != null:
 return error(_that);case _:
   return null;
 
@@ -130,10 +127,10 @@ return error(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  stopped,TResult Function()?  starting,TResult Function()?  started,TResult Function( String message)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _Inactive() when stopped != null:
-return stopped();case _Starting() when starting != null:
-return starting();case _Active() when started != null:
-return started();case _Error() when error != null:
+case CounterStopped() when stopped != null:
+return stopped();case CounterStarting() when starting != null:
+return starting();case CounterStarted() when started != null:
+return started();case CounterStatusError() when error != null:
 return error(_that.message);case _:
   return orElse();
 
@@ -154,14 +151,11 @@ return error(_that.message);case _:
 
 @optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  stopped,required TResult Function()  starting,required TResult Function()  started,required TResult Function( String message)  error,}) {final _that = this;
 switch (_that) {
-case _Inactive():
-return stopped();case _Starting():
-return starting();case _Active():
-return started();case _Error():
-return error(_that.message);case _:
-  throw StateError('Unexpected subclass');
-
-}
+case CounterStopped():
+return stopped();case CounterStarting():
+return starting();case CounterStarted():
+return started();case CounterStatusError():
+return error(_that.message);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -177,10 +171,10 @@ return error(_that.message);case _:
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  stopped,TResult? Function()?  starting,TResult? Function()?  started,TResult? Function( String message)?  error,}) {final _that = this;
 switch (_that) {
-case _Inactive() when stopped != null:
-return stopped();case _Starting() when starting != null:
-return starting();case _Active() when started != null:
-return started();case _Error() when error != null:
+case CounterStopped() when stopped != null:
+return stopped();case CounterStarting() when starting != null:
+return starting();case CounterStarted() when started != null:
+return started();case CounterStatusError() when error != null:
 return error(_that.message);case _:
   return null;
 
@@ -192,8 +186,8 @@ return error(_that.message);case _:
 /// @nodoc
 
 
-class _Inactive implements CounterStatus {
-  const _Inactive();
+class CounterStopped implements CounterStatus {
+  const CounterStopped();
   
 
 
@@ -203,7 +197,7 @@ class _Inactive implements CounterStatus {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Inactive);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterStopped);
 }
 
 
@@ -224,8 +218,8 @@ String toString() {
 /// @nodoc
 
 
-class _Starting implements CounterStatus {
-  const _Starting();
+class CounterStarting implements CounterStatus {
+  const CounterStarting();
   
 
 
@@ -235,7 +229,7 @@ class _Starting implements CounterStatus {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Starting);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterStarting);
 }
 
 
@@ -256,8 +250,8 @@ String toString() {
 /// @nodoc
 
 
-class _Active implements CounterStatus {
-  const _Active();
+class CounterStarted implements CounterStatus {
+  const CounterStarted();
   
 
 
@@ -267,7 +261,7 @@ class _Active implements CounterStatus {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Active);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterStarted);
 }
 
 
@@ -288,8 +282,8 @@ String toString() {
 /// @nodoc
 
 
-class _Error implements CounterStatus {
-  const _Error(this.message);
+class CounterStatusError implements CounterStatus {
+  const CounterStatusError(this.message);
   
 
  final  String message;
@@ -298,13 +292,13 @@ class _Error implements CounterStatus {
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$ErrorCopyWith<_Error> get copyWith => __$ErrorCopyWithImpl<_Error>(this, _$identity);
+$CounterStatusErrorCopyWith<CounterStatusError> get copyWith => _$CounterStatusErrorCopyWithImpl<CounterStatusError>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Error&&(identical(other.message, message) || other.message == message));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterStatusError&&(identical(other.message, message) || other.message == message));
 }
 
 
@@ -320,8 +314,8 @@ String toString() {
 }
 
 /// @nodoc
-abstract mixin class _$ErrorCopyWith<$Res> implements $CounterStatusCopyWith<$Res> {
-  factory _$ErrorCopyWith(_Error value, $Res Function(_Error) _then) = __$ErrorCopyWithImpl;
+abstract mixin class $CounterStatusErrorCopyWith<$Res> implements $CounterStatusCopyWith<$Res> {
+  factory $CounterStatusErrorCopyWith(CounterStatusError value, $Res Function(CounterStatusError) _then) = _$CounterStatusErrorCopyWithImpl;
 @useResult
 $Res call({
  String message
@@ -332,17 +326,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$ErrorCopyWithImpl<$Res>
-    implements _$ErrorCopyWith<$Res> {
-  __$ErrorCopyWithImpl(this._self, this._then);
+class _$CounterStatusErrorCopyWithImpl<$Res>
+    implements $CounterStatusErrorCopyWith<$Res> {
+  _$CounterStatusErrorCopyWithImpl(this._self, this._then);
 
-  final _Error _self;
-  final $Res Function(_Error) _then;
+  final CounterStatusError _self;
+  final $Res Function(CounterStatusError) _then;
 
 /// Create a copy of CounterStatus
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
-  return _then(_Error(
+  return _then(CounterStatusError(
 null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));
