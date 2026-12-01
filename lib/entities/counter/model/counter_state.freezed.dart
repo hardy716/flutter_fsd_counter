@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'counter_state.dart';
@@ -9,6 +9,7 @@ part of 'counter_state.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -20,7 +21,7 @@ mixin _$CounterState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterState);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterState);
 }
 
 
@@ -29,7 +30,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'CounterState()';
+    return 'CounterState()';
 }
 
 
@@ -197,7 +198,7 @@ class CounterInitial implements CounterState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterInitial);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterInitial);
 }
 
 
@@ -206,7 +207,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'CounterState.initial()';
+    return 'CounterState.initial()';
 }
 
 
@@ -229,7 +230,7 @@ class CounterLoading implements CounterState {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterLoading);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterLoading);
 }
 
 
@@ -238,7 +239,7 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'CounterState.loading()';
+    return 'CounterState.loading()';
 }
 
 
@@ -266,16 +267,18 @@ $CounterLoadedCopyWith<CounterLoaded> get copyWith => _$CounterLoadedCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterLoaded&&(identical(other.counter, counter) || other.counter == counter));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterLoaded&&(identical(other.counter, counter) || other.counter == counter));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,counter);
+int get hashCode {
+    return Object.hash(runtimeType,counter);
+}
 
 @override
 String toString() {
-  return 'CounterState.loaded(counter: $counter)';
+    return 'CounterState.loaded(counter: $counter)';
 }
 
 
@@ -341,16 +344,18 @@ $CounterErrorCopyWith<CounterError> get copyWith => _$CounterErrorCopyWithImpl<C
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CounterError&&(identical(other.message, message) || other.message == message));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,message);
+int get hashCode {
+    return Object.hash(runtimeType,message);
+}
 
 @override
 String toString() {
-  return 'CounterState.error(message: $message)';
+    return 'CounterState.error(message: $message)';
 }
 
 
