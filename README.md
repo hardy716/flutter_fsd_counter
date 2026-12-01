@@ -11,30 +11,31 @@ Flutter FSD Counter is a demo that applies Feature-Sliced Design (FSD) principle
 - 🎯 **FSD Architecture** with explicit slice/segment naming
 - 🔥 **Riverpod 3 + riverpod_generator** — `@riverpod` everywhere, zero hand-written providers
 - 🛣️ **GoRouter `redirect` + `refreshListenable`** — deep-link-safe status-driven navigation
-- 🛡️ **Freezed 3 sealed unions** — `switch` pattern matching for state
+- 🛡️ **Freezed 4 sealed unions** — `switch` pattern matching for state
 - 📱 **Material 3** light / dark themes
 - 🧪 **build_runner** code generation (Freezed, JSON, Riverpod)
 
 ## 🛠️ Tech Stack
 
 ### Environment
-- **Flutter**: 3.41.x stable
-- **Dart**: 3.11.x (SDK constraint `^3.8.1`)
+- **Flutter**: 3.50.x stable
+- **Dart**: 3.14.x (SDK constraint `^3.14.0`)
 
 ### Core Libraries
-- `flutter_riverpod: ^3.2.1`
-- `riverpod_annotation: ^4.0.2`
-- `go_router: ^17.2.3`
-- `dio: ^5.9.2`
+- `material_ui: ^1.12.0` — `package:flutter/material.dart` is deprecated after Flutter 3.47
+- `flutter_riverpod: ^3.2.1` (resolves 3.5.0)
+- `riverpod_annotation: ^4.0.2` (resolves 4.0.8)
+- `go_router: ^18.1.5`
+- `dio: ^5.9.2` (resolves 5.11.1)
 - `freezed_annotation: ^3.1.0`
-- `json_annotation: ^4.9.0`
+- `json_annotation: ^4.12.0`
 
 ### Dev / Tooling
-- `build_runner: ^2.5.4`
-- `freezed: ^3.2.5`
-- `json_serializable: ^6.10.0`
-- `riverpod_generator: ^4.0.3`
-- `flutter_lints: ^5.0.0`
+- `build_runner: ^2.5.4` (resolves 2.17.1)
+- `freezed: ^4.0.3`
+- `json_serializable: ^6.10.0` (resolves 6.15.2)
+- `riverpod_generator: ^4.0.3` (resolves 4.0.10)
+- `flutter_lints: ^6.0.0`
 
 ## 🏗️ Project Structure
 
@@ -70,8 +71,8 @@ lib/
 
 ### Prerequisites
 
-- **Flutter**: 3.41.0 or higher
-- **Dart**: 3.11.0 or higher
+- **Flutter**: 3.50.0 or higher
+- **Dart**: 3.14.0 or higher
 - VS Code or Android Studio recommended
 
 ### Installation

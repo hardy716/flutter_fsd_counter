@@ -48,7 +48,7 @@ abstract class _$CounterStatusNotifier extends $Notifier<CounterStatus> {
   CounterStatus build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<CounterStatus, CounterStatus>;
     final element =
         ref.element
@@ -58,6 +58,6 @@ abstract class _$CounterStatusNotifier extends $Notifier<CounterStatus> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
